@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Wiener | Mechanical Engineering Portfolio</title>
+<meta name="claude:search" content="A one-page engineering portfolio for a mechanical engineering student. Visitors scroll through project sections with photos, CAD renders, FEA plots, and drawings, and click images to enlarge them. Black and gold, styled like engineering drawing title blocks. Also called a personal website or resume site.">
+<meta name="description" content="Benjamin Wiener, mechanical engineering student at Purdue and Manufacturing Lead for Purdue Solar Racing. Design, FEA, CAM, and machining projects.">
+<meta property="og:title" content="Benjamin Wiener | Mechanical Engineering Portfolio">
+<meta property="og:description" content="Design, FEA, CAM, and machining projects from Purdue Solar Racing, EPICS, and coursework.">
+<meta property="og:image" content="img/wishbones-machined.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --gold: #CFB991;      /* Purdue Old Gold */
+    --gold-deep: #8E6F3E; /* Purdue Aged, for accents on white */
+    --grey: #555;
+    --line: 1.5px solid var(--ink);
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px; line-height: 1.6; overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+  .brand { font-weight: 800; font-stretch: 112%; text-decoration: none; font-size: 18px; }
+  nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  @media (max-width: 860px) {
+    header.top .wrap { flex-direction: column; align-items: flex-start; height: auto; padding-top: 10px; padding-bottom: 8px; gap: 4px; }
+    nav { width: 100%; overflow-x: auto; }
+    nav ul { gap: 18px; white-space: nowrap; padding-bottom: 2px; }
+    html { scroll-padding-top: 100px; }
+  }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 52px; align-items: center; }
+  .hero-photo { border: var(--line); }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; }
+  h1 {
+    font-size: clamp(52px, 8.2vw, 104px); line-height: 0.92; margin: 0 0 26px;
+    font-weight: 850; font-stretch: 125%; letter-spacing: -0.03em;
+  }
+  .lede { font-size: 19.5px; line-height: 1.55; max-width: 36em; margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .btn { display: inline-block; padding: 11px 18px; border: var(--line); font-weight: 700; text-decoration: none; font-size: 15px; background: var(--paper); }
+  .btn.primary { background: var(--gold); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  @media (max-width: 860px) {
+    .hero { padding: 36px 0 52px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .hero-photo { max-width: 280px; }
+  }
+
+  /* Title block: the drawing-sheet table used in the hero, on every project, and for contact info */
+  .tblock { display: grid; border-top: var(--line); border-left: var(--line); }
+  .tblock > div { padding: 10px 14px; border-right: var(--line); border-bottom: var(--line); }
+  .tblock .k { display: block; font-size: 12.5px; color: var(--grey); line-height: 1.2; margin-bottom: 3px; }
+  .tblock .v { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+  .hero .tblock, .tblock.contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .hero .tblock, .tblock.contact { grid-template-columns: minmax(0, 1fr); } }
+  .tblock.contact a.v { text-decoration: none; overflow-wrap: anywhere; }
+  .tblock.contact a.v:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+
+  /* Sections */
+  section.org { border-top: var(--line); padding: 72px 0 32px; }
+  .org-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: end; margin-bottom: 40px; }
+  h2 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1; margin: 0; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; }
+  .org-head p { margin: 0; max-width: 34em; }
+  @media (max-width: 860px) { section.org { padding: 52px 0 16px; } .org-head { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 28px; } }
+
+  .sheet { border: var(--line); margin-bottom: 40px; }
+  .sheet .tblock { border: none; border-bottom: var(--line); grid-template-columns: 2.2fr 1fr 1fr 1fr; }
+  .sheet .tblock > div { border-bottom: none; }
+  .sheet .tblock > div:last-child { border-right: none; }
+  .sheet .tblock .title { background: var(--gold); }
+  .sheet .tblock .title .v { font-size: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
+  @media (max-width: 860px) {
+    .sheet .tblock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sheet .tblock .title { grid-column: 1 / -1; border-right: none; border-bottom: var(--line); }
+    .sheet .tblock > div:nth-child(2) { border-bottom: var(--line); }
+    .sheet .tblock > div:nth-child(3) { border-right: none; border-bottom: var(--line); }
+    .sheet .tblock > div:nth-child(4) { grid-column: 1 / -1; border-right: none; }
+    .sheet .tblock .title .v { font-size: 21px; }
+  }
+
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 30px; }
+  @media (max-width: 860px) { .sheet-body { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 28px; } }
+  .text p { margin: 0 0 14px; max-width: 38em; }
+  .text h3 { font-size: 17px; font-weight: 750; margin: 24px 0 8px; }
+  .text ul { margin: 0 0 14px; padding-left: 20px; }
+  .text li { margin-bottom: 7px; }
+  .text li::marker { color: var(--gold-deep); }
+  .text > :last-child { margin-bottom: 0; }
+  .callout { border-left: 4px solid var(--gold); padding: 2px 0 2px 14px; font-weight: 600; }
+
+  /* Figures: images keep their own shape; every image in a row has the same height */
+  .figs { display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; gap: 14px; align-items: flex-start; }
+  figure { margin: 0; flex: var(--r) 1 0; }
+  figure button { all: unset; cursor: zoom-in; display: block; border: 1px solid var(--ink); line-height: 0; }
+  figure button:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
+  figure img { width: 100%; height: auto; }
+  figcaption { font-size: 13.5px; color: var(--grey); margin-top: 7px; line-height: 1.35; }
+  figcaption b { color: var(--ink); font-weight: 700; }
+
+  /* Outside + contact */
+  section.outside { border-top: var(--line); padding: 72px 0; }
+  .outside-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+  @media (max-width: 860px) { section.outside { padding: 52px 0; } .outside-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+  .outside h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 16px; }
+  .outside p { margin: 0 0 20px; max-width: 36em; }
+  footer { border-top: var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--grey); }
+
+  /* Enlarged image */
+  dialog.lb { border: var(--line); padding: 0; max-width: min(1200px, 94vw); max-height: 92vh; background: #fff; }
+  dialog.lb::backdrop { background: rgba(0, 0, 0, .82); }
+  dialog.lb img { max-height: calc(92vh - 60px); width: auto; margin: 0 auto; }
+  dialog.lb .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px; border-top: var(--line); font-size: 14px; }
+  dialog.lb button.close { font: inherit; font-weight: 700; border: var(--line); background: var(--gold); padding: 6px 14px; cursor: pointer; min-height: 36px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Benjamin Wiener</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#solar-racing">Solar Racing</a></li>
+        <li><a href="#epics">EPICS</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#personal">Personal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-photo">
+        <img src="img/headshot.jpg" width="1000" height="1250" alt="Benjamin Wiener in a Purdue Solar Racing polo">
+      </div>
+      <div>
+        <h1>Benjamin<br>Wiener</h1>
+        <p class="lede">I'm a sophomore studying mechanical engineering at Purdue, with a minor in management, and I'm drawn to both design and manufacturing. Most of my time goes to Purdue Solar Racing, where I take parts through every stage: concept, CAD, FEA, CAM, machining, and assembly on the car. Watching a design go from an idea to finished hardware is what I enjoy most.</p>
+        <div class="buttons">
+          <a class="btn primary" href="resume.pdf">Download resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/benjamin-wiener1/">LinkedIn</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+        <div class="tblock">
+          <div><span class="k">Studying</span><span class="v">B.S. Mechanical Engineering, Purdue University, 2029</span></div>
+          <div><span class="k">Currently</span><span class="v">Manufacturing Lead, Purdue Solar Racing</span></div>
+          <div><span class="k">Looking for</span><span class="v">Summer 2027 internships in design or manufacturing</span></div>
+          <div><span class="k">Tools</span><span class="v">Siemens NX, Fusion 360 CAM, Ansys, GD&amp;T, 3- and 5-axis CNC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="org" id="solar-racing">
+    <div class="wrap">
+      <div class="org-head">
+        <h2>Purdue Solar Racing</h2>
+        <p>Purdue Solar Racing designs and builds fully solar-powered race cars and competes against other college teams. Students build the car themselves, from the carbon fiber body to the suspension. I started out designing and machining suspension parts, and I now lead manufacturing for the whole club.</p>
+      </div>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Role</span><span class="v">Manufacturing Lead</span></div><div><span class="k">Team</span><span class="v">20-person mechanical team</span></div><div><span class="k">Machines</span><span class="v">3- and 5-axis CNC, lathes, manual mills, waterjet</span></div><div><span class="k">Dates</span><span class="v">Dec. 2026 to present</span></div></div><div class="sheet-body"><div class="text">
+<p>Manufacturing used to be split among several leads, so no one had a complete picture of what was being made or when. I combined it into one process, and parts now come off the machines faster, with less scrap.</p>
+<ul>
+<li>Oversee every manufactured part on the car and plan the production schedule</li>
+<li>Set up a tracking system for CAM, and review every Fusion 360 toolpath for efficiency and machine safety before it runs</li>
+<li>Track raw stock so material is ordered before a job needs it</li>
+<li>Developing lessons on drawing standards and design for manufacturing for our 20-person mechanical team</li>
+</ul>
+<h3>Machining the trailing arm</h3>
+<p>I still machine our most complex parts myself, like the trailing arm. At 14&Prime; &times; 3.25&Prime; &times; 5&Prime;, it's one of the largest parts on the car, and its weight-saving pockets and mounting holes at both ends make it hard to hold rigidly while it's cut.</p>
+<p>I programmed it in Fusion 360 with the stock clamped in two vises on a fixture plate. Before cutting, the design was checked in Ansys, with a minimum safety factor of 1.39.</p>
+</div><div class="figs"><div class="row"><figure style="--r:2.2940"><button type="button" aria-label="Enlarge: Trailing arm CAD model"><img src="img/trailing-arm-cad.jpg" width="1069" height="466" alt="CAD model of the trailing arm with triangular weight-saving pockets" loading="lazy"></button><figcaption><b>Fig. 1</b> Trailing arm CAD model</figcaption></figure></div><div class="row"><figure style="--r:2.4136"><button type="button" aria-label="Enlarge: Ansys safety factor plot, with a minimum of 1.39"><img src="img/trailing-arm-fea.jpg" width="1132" height="469" alt="Ansys safety factor plot of the trailing arm with a minimum of 1.39" loading="lazy"></button><figcaption><b>Fig. 2</b> Ansys safety factor plot, with a minimum of 1.39</figcaption></figure></div><div class="row"><figure style="--r:1.2672"><button type="button" aria-label="Enlarge: CAM setup in Fusion 360, with the stock in two vises on a fixture plate"><img src="img/trailing-arm-cam.jpg" width="1015" height="801" alt="Fusion 360 CAM setup with the trailing arm clamped in two vises on a fixture plate" loading="lazy"></button><figcaption><b>Fig. 3</b> CAM setup in Fusion 360, with the stock in two vises on a fixture plate</figcaption></figure></div></div></div></article>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Part</span><span class="v">Upper Wishbone Joint</span></div><div><span class="k">Role</span><span class="v">Responsible Engineer</span></div><div><span class="k">Machines</span><span class="v">Haas VF-2, Haas UMC-500</span></div><div><span class="k">Dates</span><span class="v">Jan. to Apr. 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>The upper wishbone joint is one of the most complex parts on the car. Its bearing bore is &Oslash;0.6869&Prime; with a tolerance of &plusmn;0.00035&Prime;, roughly a tenth of the thickness of a human hair in either direction.</p>
+<ul>
+<li>Setups 1 and 2: 3-axis operations on a Haas VF-2 for the precision features, including the bore</li>
+<li>Setup 3: a 3+2 operation on a Haas UMC-500 for the angled features</li>
+<li>Co-programmed all of the toolpaths in Fusion 360</li>
+<li>Installed both parts on the car, where they fit the rest of the suspension and hardware as designed</li>
+</ul>
+</div><div class="figs"><div class="row"><figure style="--r:0.9211"><button type="button" aria-label="Enlarge: CAD model in NX"><img src="img/wishbone-cad.jpg" width="817" height="887" alt="CAD model of the upper wishbone joint" loading="lazy"></button><figcaption><b>Fig. 1</b> CAD model in NX</figcaption></figure><figure style="--r:1.6265"><button type="button" aria-label="Enlarge: Toolpath simulation in Fusion 360"><img src="img/wishbone-toolpath.jpg" width="1093" height="672" alt="Fusion 360 toolpath simulation of the wishbone joint in a vise" loading="lazy"></button><figcaption><b>Fig. 2</b> Toolpath simulation in Fusion 360</figcaption></figure></div><div class="row"><figure style="--r:1.3333"><button type="button" aria-label="Enlarge: Left and right parts, fresh off the machine"><img src="img/wishbones-machined.jpg" width="1600" height="1200" alt="Left and right machined aluminum wishbone joints on a workbench" loading="lazy"></button><figcaption><b>Fig. 3</b> Left and right parts, fresh off the machine</figcaption></figure><figure style="--r:1.3359"><button type="button" aria-label="Enlarge: Installed on the car"><img src="img/wishbone-on-car.jpg" width="1197" height="896" alt="Wishbone joint installed in the solar car&#x27;s suspension" loading="lazy"></button><figcaption><b>Fig. 4</b> Installed on the car</figcaption></figure></div></div></div></article>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Analysis</span><span class="v">Fixing Bolt-Hole Singularities in FEA</span></div><div><span class="k">Role</span><span class="v">Responsible Engineer</span></div><div><span class="k">Software</span><span class="v">Siemens NX, Ansys</span></div><div><span class="k">Dates</span><span class="v">2025 to 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>Early FEA runs on our suspension brackets showed huge stress spikes at the chassis bolt holes, and the spikes grew every time we refined the mesh. That's the signature of a singularity. The cause was modeling the bolts as fixed constraints, which isn't how a bolt holds a part: a real bolt clamps the bracket between its head and the chassis.</p>
+<p>To capture that, I modeled the bolt heads and the chassis plate as 2D sheets in NX and used surface-to-surface contact to put the bracket in compression. The false spikes disappeared, and the highest stresses showed up where they belong, at the base of the bracket tabs and around the pivot holes.</p>
+<p>I documented the whole process in a 28-page, step-by-step guide so new members don't have to figure it out from scratch. It also covers applying moments with RBE2 elements. I used the same method to iterate bracket geometry under worst-case loads until each part reached a 1.2 safety factor at the lowest weight I could achieve.</p>
+</div><div class="figs"><div class="row"><figure style="--r:1.0817"><button type="button" aria-label="Enlarge: Before: bolts modeled as fixed constraints, with false stress spikes at the chassis bolt holes"><img src="img/fea-before.jpg" width="834" height="771" alt="FEA stress plot with stress concentrated at the chassis bolt holes" loading="lazy"></button><figcaption><b>Fig. 1</b> Before: bolts modeled as fixed constraints, with false stress spikes at the chassis bolt holes</figcaption></figure></div><div class="row"><figure style="--r:1.5577"><button type="button" aria-label="Enlarge: After: bolt heads and chassis modeled with contact"><img src="img/fea-after.jpg" width="1796" height="1153" alt="FEA stress plot with contact loads, with the highest stress at the tab bases and pivot holes" loading="lazy"></button><figcaption><b>Fig. 2</b> After: bolt heads and chassis modeled with contact</figcaption></figure></div></div></div></article>
+    </div>
+  </section>
+
+  <section class="org" id="epics">
+    <div class="wrap">
+      <div class="org-head">
+        <h2>EPICS: Creating Accessible Racing</h2>
+        <p>EPICS (Engineering Projects in Community Service) is a Purdue program in which student teams design for real community partners. Our partner was the Indianapolis Motor Speedway Museum, and our goal was to let children with physical and cognitive disabilities drive an engineless soap box car, with a professional driver seated behind them who can take over the steering at any time.</p>
+      </div>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Product</span><span class="v">Steering Override Mechanism (STORM)</span></div><div><span class="k">Role</span><span class="v">Project Manager &amp; Lead Engineer</span></div><div><span class="k">Team</span><span class="v">21 students, 3 subteams</span></div><div><span class="k">Dates</span><span class="v">Aug. 2025 to May 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>STORM sits behind the front steering wheel and uses electromagnets to connect it to the steering. When the switch is on, the magnets are powered and the child steers the car. When the switch is turned off, the power cuts, the front wheel disengages, and the professional driver takes full control. Because losing power disengages the system, it fails safe.</p>
+<p class="callout">We delivered three complete systems at $473 each, under the $500-per-unit budget, finishing a project that had been in development for 10 years.</p>
+<h3>What I did</h3>
+<ul>
+<li>Led the mechanical, electrical, and validation subteams as project manager: set the timeline, delegated tasks, and reviewed design decisions against safety and museum requirements</li>
+<li>Torque-tested the mechanism to verify that it withstands steering forces</li>
+<li>Wrote the maintenance manual, CAD archive, and assembly and repair guide, then handed them off to museum staff so they can keep the system running for years</li>
+<li>Earlier, as partner liaison, served as the main contact with the museum and turned its requirements into engineering specifications</li>
+<li>Fabricated the stainless steel plate for the disengagement mechanism</li>
+</ul>
+</div><div class="figs"><div class="row"><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: The STORM mechanism"><img src="img/storm-mechanism.jpg" width="1200" height="1600" alt="STORM steering override mechanism with a red housing and black steering yoke" loading="lazy"></button><figcaption><b>Fig. 1</b> The STORM mechanism</figcaption></figure><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: Installed, with the engage switch on the roll hoop"><img src="img/storm-on-car.jpg" width="1200" height="1600" alt="STORM installed in the soap box car, with the engage and disengage switch on the roll hoop" loading="lazy"></button><figcaption><b>Fig. 2</b> Installed, with the engage switch on the roll hoop</figcaption></figure></div><div class="row"><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: The stainless steel plate I made"><img src="img/static-plate.jpg" width="1200" height="1600" alt="Cut stainless steel plate for the disengagement mechanism next to a tape measure" loading="lazy"></button><figcaption><b>Fig. 3</b> The stainless steel plate I made</figcaption></figure><figure style="--r:1.4894"><button type="button" aria-label="Enlarge: Race day"><img src="img/track.jpg" width="423" height="284" alt="Two soap box cars racing on a track" loading="lazy"></button><figcaption><b>Fig. 4</b> Race day</figcaption></figure></div><div class="row"><figure style="--r:1.3333"><button type="button" aria-label="Enlarge: The team with the finished car"><img src="img/epics-team.jpg" width="1600" height="1200" alt="The EPICS team posed around the white number 02 soap box car" loading="lazy"></button><figcaption><b>Fig. 5</b> The team with the finished car</figcaption></figure></div></div></div></article>
+    </div>
+  </section>
+
+  <section class="org" id="coursework">
+    <div class="wrap">
+      <div class="org-head">
+        <h2>Coursework</h2>
+        <p>Two projects from my mechanical engineering courses at Purdue: one focused on technical drawings and tolerancing, the other on designing for mass production.</p>
+      </div>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Project</span><span class="v">Air-Powered Can Cooler</span></div><div><span class="k">Course</span><span class="v">ME 16400, Geometric Annotation &amp; Modeling</span></div><div><span class="k">Team</span><span class="v">3 students</span></div><div><span class="k">Date</span><span class="v">Apr. 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>Our team designed a can cooler powered by a three-piston elbow air engine. Compressed air drives the engine, which spins a can inside an ice chamber to chill the drink quickly. The three of us split the CAD, technical drawings, and hardware evenly.</p>
+<ul>
+<li>Modeled the assembly in Siemens NX and produced a 15-page drawing package of shop-ready assembly and part drawings</li>
+<li>Developed tolerance stack-ups and datum schemes across the assembly</li>
+<li>Applied cylindricity, flatness, perpendicularity, and concentricity callouts to the piston bores, shafts, valves, and flywheel hubs</li>
+</ul>
+</div><div class="figs"><div class="row"><figure style="--r:1.5889"><button type="button" aria-label="Enlarge: Full assembly render"><img src="img/cooler-render.jpg" width="1600" height="1007" alt="Rendering of the can cooler assembly with a clear case" loading="lazy"></button><figcaption><b>Fig. 1</b> Full assembly render</figcaption></figure><figure style="--r:1.9441"><button type="button" aria-label="Enlarge: Flywheel render"><img src="img/flywheel-render.jpg" width="731" height="376" alt="Rendering of the five-spoke flywheel" loading="lazy"></button><figcaption><b>Fig. 2</b> Flywheel render</figcaption></figure></div><div class="row"><figure style="--r:1.5455"><button type="button" aria-label="Enlarge: Exploded assembly drawing with BOM"><img src="img/cooler-assembly-drawing.jpg" width="1870" height="1210" alt="Exploded assembly drawing with a bill of materials" loading="lazy"></button><figcaption><b>Fig. 3</b> Exploded assembly drawing with BOM</figcaption></figure><figure style="--r:1.5455"><button type="button" aria-label="Enlarge: My flywheel drawing, with GD&amp;T"><img src="img/flywheel-drawing.jpg" width="1870" height="1210" alt="Flywheel part drawing with GD&amp;T callouts" loading="lazy"></button><figcaption><b>Fig. 4</b> My flywheel drawing, with GD&amp;T</figcaption></figure></div></div></div></article>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Project</span><span class="v">Hammer Stand</span></div><div><span class="k">Course</span><span class="v">ME 264, Manufacturing for Mechanical Design</span></div><div><span class="k">Team</span><span class="v">Solo build, then 3 students</span></div><div><span class="k">Date</span><span class="v">Fall 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>ME 264 had two parts. First, I built the Big Purdue P hammer stand myself from a set of drawings, working in the wood shop and the sheet metal lab and on manual and CNC machines. I milled the hammer head on a manual mill; turned, knurled, and threaded the handle on a manual lathe; and made the nameplate and fountain on the CNC mill and lathe.</p>
+<p>Then my group of three designed a new, space-themed stand and planned its production at 10,000 units for under $50 each.</p>
+<ul>
+<li>Brought the final cost to $40.02 per unit, $9.98 under the limit</li>
+<li>Raised our Design for Assembly score from 68 to 78 out of 104; assembly takes 12 steps and 84 seconds, and the base never has to be flipped</li>
+<li>Switched the hammer racks from CNC milling to laser cutting, which removed a machine from the process entirely</li>
+</ul>
+<p>The biggest lesson: decisions made early, like stock thickness and the process used for each feature, end up controlling most of the cost.</p>
+</div><div class="figs"><div class="row"><figure style="--r:1.0000"><button type="button" aria-label="Enlarge: The stand I built"><img src="img/hammer-stand.jpg" width="1200" height="1200" alt="Finished Big Purdue P hammer stand with a machined hammer and engraved nameplate" loading="lazy"></button><figcaption><b>Fig. 1</b> The stand I built</figcaption></figure><figure style="--r:1.5789"><button type="button" aria-label="Enlarge: Our space-themed design for mass production"><img src="img/hammer-render.jpg" width="900" height="570" alt="Render of the space-themed hammer stand with two rocket towers and a Purdue University arch" loading="lazy"></button><figcaption><b>Fig. 2</b> Our space-themed design for mass production</figcaption></figure></div></div></div></article>
+    </div>
+  </section>
+
+  <section class="org" id="personal">
+    <div class="wrap">
+      <div class="org-head">
+        <h2>Personal projects</h2>
+        <p>Things I design and make on my own time.</p>
+      </div>
+      <article class="sheet"><div class="tblock"><div class="title"><span class="k">Project</span><span class="v">Track &amp; Field Medals</span></div><div><span class="k">Role</span><span class="v">Solo</span></div><div><span class="k">Process</span><span class="v">Fusion 360 CAM, CNC mill, bandsaw</span></div><div><span class="k">Dates</span><span class="v">Apr. to May 2026</span></div></div><div class="sheet-body"><div class="text">
+<p>I made these medals for two of the runners I coached the summer before. After sketching three designs, I chose the one that sets the school's mustang over a running track, so the medal represents both the sport and the school.</p>
+<ul>
+<li>Programmed the toolpaths in Fusion 360: one setup on the CNC mill, followed by a horizontal bandsaw cut to free the medal from the stock</li>
+<li>Machined the profile, pockets, and engraved names on the mill</li>
+<li>Sandblasted both medals and deburred every edge so they were safe to wear</li>
+</ul>
+</div><div class="figs"><div class="row"><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: Design in Fusion 360"><img src="img/medal-cad.jpg" width="1200" height="1600" alt="Medal design in Fusion 360 with an orange mustang" loading="lazy"></button><figcaption><b>Fig. 1</b> Design in Fusion 360</figcaption></figure><figure style="--r:1.0881"><button type="button" aria-label="Enlarge: Toolpath"><img src="img/medal-toolpath.jpg" width="1087" height="999" alt="Fusion 360 toolpath for the medal" loading="lazy"></button><figcaption><b>Fig. 2</b> Toolpath</figcaption></figure></div><div class="row"><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: Off the mill, before the bandsaw cut"><img src="img/medal-machining.jpg" width="1200" height="1600" alt="Medal on the CNC mill before the bandsaw cut" loading="lazy"></button><figcaption><b>Fig. 3</b> Off the mill, before the bandsaw cut</figcaption></figure><figure style="--r:0.7500"><button type="button" aria-label="Enlarge: Finished medals"><img src="img/medals-finished.jpg" width="1200" height="1600" alt="Two finished sandblasted medals with red ribbons" loading="lazy"></button><figcaption><b>Fig. 4</b> Finished medals</figcaption></figure></div></div></div></article>
+    </div>
+  </section>
+
+  <section class="outside">
+    <div class="wrap outside-grid">
+      <div>
+        <h2>Outside the shop</h2>
+        <p>Running has been a big part of my life since high school. Today I run with the Purdue Run Club, usually 30 to 40 miles a week, and I've spent the past two summers coaching distance runners at my old high school. That's where the medals came from: I made them for two of the athletes I coached.</p>
+      </div>
+      <div id="contact">
+        <h2>Get in touch</h2>
+        <p>Email is the fastest way to reach me, but feel free to call or connect on LinkedIn.</p>
+        <div class="tblock contact">
+          <div><span class="k">School email</span><a class="v" href="mailto:bwiener@purdue.edu">bwiener@purdue.edu</a></div>
+          <div><span class="k">Personal email</span><a class="v" href="mailto:benzachwiener@gmail.com">benzachwiener@gmail.com</a></div>
+          <div><span class="k">Phone</span><a class="v" href="tel:+19259978891">+1 925-997-8891</a></div>
+          <div><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/benjamin-wiener1/">linkedin.com/in/benjamin-wiener1</a></div>
+        </div>
+        <div class="buttons" style="margin: 20px 0 0">
+          <a class="btn primary" href="resume.pdf">Download resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Benjamin Wiener, Purdue University, West Lafayette, IN</div>
+</footer>
+
+<dialog class="lb" aria-label="Enlarged image">
+  <img alt="">
+  <div class="lb-bar"><span class="cap"></span><button class="close" type="button">Close</button></div>
+</dialog>
+
+<script>
+{
+  const dlg = document.querySelector('dialog.lb');
+  const big = dlg.querySelector('img');
+  const cap = dlg.querySelector('.cap');
+  document.querySelectorAll('figure button').forEach(b => {
+    b.addEventListener('click', () => {
+      const img = b.querySelector('img');
+      big.src = img.src;
+      big.alt = img.alt;
+      cap.textContent = b.parentElement.querySelector('figcaption').textContent;
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>
